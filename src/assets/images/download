@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio | Professional Creator &amp; Developer</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&amp;family=Inter:wght@400;500&amp;family=Geist:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#005236",
+                    "inverse-primary": "#bec6e0",
+                    "tertiary-fixed": "#e0e3e5",
+                    "inverse-surface": "#213145",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "surface-container-low": "#eff4ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "surface-container": "#e5eeff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-container": "#818486",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-primary-fixed": "#131b2e",
+                    "primary-container": "#131b2e",
+                    "background": "#f8f9ff",
+                    "outline": "#76777d",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#dce9ff",
+                    "surface-tint": "#565e74",
+                    "error": "#ba1a1a",
+                    "tertiary": "#000000",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface": "#f8f9ff",
+                    "surface-dim": "#cbdbf5",
+                    "tertiary-container": "#191c1e",
+                    "on-surface": "#0b1c30",
+                    "on-tertiary-fixed": "#191c1e",
+                    "surface-variant": "#d3e4fe",
+                    "on-primary-container": "#7c839b",
+                    "on-background": "#0b1c30",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-secondary-fixed": "#002113",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#dae2fd",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "on-primary": "#ffffff",
+                    "secondary": "#006c49",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-surface-variant": "#45464d",
+                    "secondary-container": "#6cf8bb",
+                    "primary": "#000000",
+                    "on-secondary-container": "#00714d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-x": "32px",
+                    "container-max": "1280px",
+                    "stack-lg": "32px",
+                    "section-gap-desktop": "120px",
+                    "gutter": "24px",
+                    "section-gap-mobile": "64px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Geist"],
+                    "label-sm": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #f8f9ff;
+            color: #0b1c30;
+            overflow-x: hidden;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.05);
+        }
+        .dot-pattern {
+            background-image: radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+<nav class="flex justify-between items-center h-20 px-margin-x max-w-container-max mx-auto w-full">
+<div class="font-headline-md text-headline-md font-bold text-primary">Portfolio</div>
+<div class="hidden md:flex items-center gap-stack-lg">
+<a class="font-body-md text-body-md text-secondary font-bold border-b-2 border-secondary pb-1 transition-colors duration-200" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#about">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#projects">Projects</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#experience">Experience</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#contact">Contact</a>
+</div>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="min-h-[819px] flex flex-col md:flex-row items-center px-margin-x max-w-container-max mx-auto gap-stack-lg py-section-gap-mobile md:py-section-gap-desktop">
+<div class="w-full md:w-1/2 order-2 md:order-1">
+<p class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-stack-sm">Available for new opportunities</p>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-stack-md leading-tight">
+                    Hi, I'm Alex Rivers
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg max-w-xl">
+                    A multi-disciplinary creator and software engineer focused on building high-performance digital experiences. I blend technical precision with architectural design to solve complex problems.
+                </p>
+<div class="flex flex-wrap gap-stack-md">
+<button class="bg-primary text-on-primary px-8 py-4 font-label-md text-label-md rounded hover:bg-secondary transition-all duration-300 scale-100 active:scale-95">
+                        Download CV
+                    </button>
+<button class="border border-outline-variant text-primary px-8 py-4 font-label-md text-label-md rounded hover:bg-surface-container transition-all duration-300">
+                        View Projects
+                    </button>
+</div>
+</div>
+<div class="w-full md:w-1/2 order-1 md:order-2">
+<div class="relative group">
+<div class="absolute -inset-4 bg-secondary/10 rounded-xl blur-2xl group-hover:bg-secondary/20 transition-all duration-700"></div>
+<img class="relative z-10 w-full aspect-[4/5] object-cover rounded-xl shadow-2xl grayscale hover:grayscale-0 transition-all duration-500" data-alt="A professional, high-end portrait of a creative professional in their late 20s. The subject is posed confidently in a bright, modern studio with clean architectural lines. The lighting is soft and cinematic, highlighting their focused expression. The overall aesthetic is minimalist, featuring a palette of deep slates and crisp whites with a touch of emerald green in the background detail, reflecting a sophisticated technology and design career." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrGao5fDngsgbPRHLvNVEu86fDEPZlaOVGkYDs_jQaTgJ5OTtBYhRFr3UejsKEVDmMP18o58VMBscFz6mEcCozw1CaNqkvU_bN8a6hl-x7nyv-C6vSa7wOnkI-C3jn1Kg7F5ShO3kHiWlM8V3dxcLSHl1BIoRZJ7T0wxRxmyse2BZVSyFj_hx_FLk_Tfv5uMhkepD1r5Z-j7JTUVV82muH89PE7z-EYEiHwYg5YwCOsRaMBxrFTrFkT2_leidHkRMSvYwgBLnjkP0"/>
+</div>
+</div>
+</section>
+<!-- Featured Projects Section -->
+<section class="bg-surface-container-lowest py-section-gap-mobile md:py-section-gap-desktop" id="projects">
+<div class="px-margin-x max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-section-gap-mobile/2">
+<div class="max-w-2xl">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-stack-sm">Featured Projects</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">A curated selection of my most impactful work, ranging from complex web applications to experimental UI/UX explorations.</p>
+</div>
+<a class="hidden md:flex items-center gap-2 font-label-md text-label-md text-secondary hover:underline py-2" href="#">
+                        View All Projects <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Project Card 1 -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col h-full">
+<div class="aspect-video overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high-fidelity mockup of a sleek financial technology dashboard. The interface is clean and dark, featuring vibrant data visualization charts in emerald and electric blue. The design is architectural and precise, emphasizing deep slate backgrounds and crisp white typography. The mood is sophisticated, professional, and technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9j5wfDQM40lV0VfXwzLmFSXtsdXLD0R_9DqL6Un-aXj5tvoSn5z2zciFwPYPPhwbNJo6xKB-dmAOZ2ARjOy6Wd7zkFCoeCsu7qDH_mQ2pIEu7jm1CoW8AOxOh2pNO4QmI1RNm1LPH8dYqbhs4KiOgnovOnaApWkjroFarmgmHWwOKqlsrV2RU0egHRa2wdVMZj_66bOpidHO5JpWjOs46nzXSgA4BNYOftR4PJ7xD7pKbMHnvHP3UDLyMnbxoQclAvwd-mqF6GEo"/>
+</div>
+<div class="p-stack-lg flex flex-col flex-grow">
+<div class="flex gap-2 mb-stack-sm">
+<span class="bg-surface-container-high px-2 py-1 rounded-sm font-label-sm text-label-sm text-on-surface-variant">React</span>
+<span class="bg-surface-container-high px-2 py-1 rounded-sm font-label-sm text-label-sm text-on-surface-variant">TypeScript</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-stack-sm">Fintech Analytics Core</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg flex-grow">Real-time data processing engine for global financial transitions with interactive visual layers.</p>
+<a class="font-label-md text-label-md text-secondary flex items-center gap-1 group" href="#">
+                                See more <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_outward</span>
+</a>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col h-full">
+<div class="aspect-video overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist architectural website design showcasing luxury properties. The layout features generous white space, bold serif headings, and high-contrast photography of modern concrete structures. The UI is clean, functional, and utilizes a restricted palette of warm grays and off-whites, creating an editorial and premium feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxZg4zXtfrF0E8knDU9qZ04bA9jbf6e9ovAAvXDe_KdthQuRLM_4yBOR_GfrYTFJg2RHPN_uqkFKOZYqvMo9-n-FPqcOylob50omLzf36Ns_qbXuJv6itaLKaAU1DlSZEkrYzkHBmaASwb8V0LM1cF41eEGg3hLDAeH_-qxqRFDCRhm1aHdUq-h8blM874MiK1LdS7NJXAdnMoaXFTgbWZW9K-O2mJOrs6vGuTZf-HzzHttuArwUwIsoMCGhUO9b_RzIgViTVLmxU"/>
+</div>
+<div class="p-stack-lg flex flex-col flex-grow">
+<div class="flex gap-2 mb-stack-sm">
+<span class="bg-surface-container-high px-2 py-1 rounded-sm font-label-sm text-label-sm text-on-surface-variant">Next.js</span>
+<span class="bg-surface-container-high px-2 py-1 rounded-sm font-label-sm text-label-sm text-on-surface-variant">Framer Motion</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-stack-sm">Vellum Architecture</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg flex-grow">Digital portfolio for a leading architectural firm focusing on spatial awareness and motion.</p>
+<a class="font-label-md text-label-md text-secondary flex items-center gap-1 group" href="#">
+                                See more <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_outward</span>
+</a>
+</div>
+</div>
+<!-- Project Card 3 -->
+<div class="glass-card rounded-xl overflow-hidden flex flex-col h-full">
+<div class="aspect-video overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A modern e-commerce platform interface for sustainable high-end apparel. The design uses a grid of large, high-quality images of organic fabrics and minimalist silhouettes. The UI is unobtrusive, focusing on clarity and ease of navigation with subtle hover effects and a refined, muted color scheme of soft beige and charcoal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDntBrURmlwtSTloZ5DW7vOF5_jzxMEzD2lGZj3aZwrIqAfENLsK_EGyCCYSOlNkohJeEoUyoBAhEPEJ4KOKoWZ-x4AiSg1u_oPkeLV4jJ36iiefSepfBHzPx2FEQKWpgYf05YA06s4RuNid0jC-dl4AGYHpgbf2K8XGxe4IlmEZqtGArdg-E8QuIeg7BwOiDwxEa6fqTjTLlddqiUnEBiKmBw8tgfqycvWgOowYoAeFf_FRH9qU03uV11cpEeHflIEWnAUbIlqlGs"/>
+</div>
+<div class="p-stack-lg flex flex-col flex-grow">
+<div class="flex gap-2 mb-stack-sm">
+<span class="bg-surface-container-high px-2 py-1 rounded-sm font-label-sm text-label-sm text-on-surface-variant">E-commerce</span>
+<span class="bg-surface-container-high px-2 py-1 rounded-sm font-label-sm text-label-sm text-on-surface-variant">Node.js</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-stack-sm">Ethos Apparel</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg flex-grow">Headless commerce solution optimized for lightning-fast browsing and conversion across all devices.</p>
+<a class="font-label-md text-label-md text-secondary flex items-center gap-1 group" href="#">
+                                See more <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+<div class="mt-stack-lg md:hidden">
+<a class="flex justify-center items-center gap-2 font-label-md text-label-md text-secondary py-4 border border-outline-variant rounded" href="#">
+                        View All Projects <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Experience & Tech Stack Sections -->
+<section class="py-section-gap-mobile md:py-section-gap-desktop px-margin-x max-w-container-max mx-auto" id="experience">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter items-start">
+<!-- Experience (Col 1-2) -->
+<div class="lg:col-span-2 space-y-stack-lg">
+<div class="flex justify-between items-baseline mb-stack-sm">
+<h2 class="font-headline-lg text-headline-lg text-primary">Experience</h2>
+<a class="font-label-md text-label-md text-secondary hover:underline flex items-center gap-1" href="#">
+                            Download Full CV <span class="material-symbols-outlined text-sm">download</span>
+</a>
+</div>
+<!-- Experience Card 1 -->
+<div class="glass-card p-stack-lg rounded-xl flex gap-stack-lg flex-col sm:flex-row">
+<div class="flex-shrink-0">
+<div class="w-16 h-16 rounded bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-3xl">corporate_fare</span>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-stack-sm">
+<h3 class="font-headline-md text-headline-md text-primary">Senior Creative Developer</h3>
+<span class="font-label-md text-label-md text-secondary font-bold">2021 — Present</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase mb-stack-md">Technica Labs • San Francisco, CA</p>
+<ul class="space-y-2 font-body-md text-body-md text-on-surface-variant">
+<li class="flex gap-3">
+<span class="text-secondary mt-1 text-sm">•</span>
+<span>Architected high-performance frontend systems serving over 2M monthly active users.</span>
+</li>
+<li class="flex gap-3">
+<span class="text-secondary mt-1 text-sm">•</span>
+<span>Reduced application bundle sizes by 40% through advanced tree-shaking and module optimization.</span>
+</li>
+<li class="flex gap-3">
+<span class="text-secondary mt-1 text-sm">•</span>
+<span>Led a cross-functional team of 8 designers and engineers to launch a unified design system.</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Experience Card 2 -->
+<div class="glass-card p-stack-lg rounded-xl flex gap-stack-lg flex-col sm:flex-row">
+<div class="flex-shrink-0">
+<div class="w-16 h-16 rounded bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">palette</span>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-stack-sm">
+<h3 class="font-headline-md text-headline-md text-primary">UI/UX Designer</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">2018 — 2021</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase mb-stack-md">Studio Minimal • London, UK</p>
+<ul class="space-y-2 font-body-md text-body-md text-on-surface-variant">
+<li class="flex gap-3">
+<span class="text-secondary mt-1 text-sm">•</span>
+<span>Designed and prototyped mobile-first digital products for seed-stage technology startups.</span>
+</li>
+<li class="flex gap-3">
+<span class="text-secondary mt-1 text-sm">•</span>
+<span>Developed custom interaction libraries using Framer Motion and GSAP.</span>
+</li>
+<li class="flex gap-3">
+<span class="text-secondary mt-1 text-sm">•</span>
+<span>Collaborated directly with founders to define visual brand identities and user personas.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Tech Stack (Col 3) -->
+<div class="space-y-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-primary">Tech Stack</h2>
+<div class="space-y-gutter">
+<!-- Frontend Card -->
+<div class="glass-card p-stack-md rounded-xl">
+<div class="flex items-center gap-stack-sm mb-stack-md">
+<span class="material-symbols-outlined text-secondary">terminal</span>
+<h4 class="font-label-md text-label-md text-primary font-bold uppercase tracking-wider">Frontend</h4>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">React</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">Next.js</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">Vue.js</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">TypeScript</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">Tailwind CSS</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">WebGL</span>
+</div>
+</div>
+<!-- Backend Card -->
+<div class="glass-card p-stack-md rounded-xl">
+<div class="flex items-center gap-stack-sm mb-stack-md">
+<span class="material-symbols-outlined text-secondary">database</span>
+<h4 class="font-label-md text-label-md text-primary font-bold uppercase tracking-wider">Backend</h4>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">Node.js</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">Python</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">PostgreSQL</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">Redis</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">GraphQL</span>
+</div>
+</div>
+<!-- Tools & Design Card -->
+<div class="glass-card p-stack-md rounded-xl">
+<div class="flex items-center gap-stack-sm mb-stack-md">
+<span class="material-symbols-outlined text-secondary">auto_awesome</span>
+<h4 class="font-label-md text-label-md text-primary font-bold uppercase tracking-wider">Tools &amp; Design</h4>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">Figma</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">Docker</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">AWS</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">Git</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-sm font-label-sm text-label-sm text-on-surface">Adobe Suite</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Education & Certifications Section -->
+<section class="bg-surface-container-low py-section-gap-mobile md:py-section-gap-desktop">
+<div class="px-margin-x max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-section-gap-mobile">
+<!-- Education -->
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-stack-lg">Education</h2>
+<div class="space-y-gutter">
+<!-- Education Card 1 -->
+<div class="glass-card rounded-xl overflow-hidden group">
+<div class="p-stack-lg flex gap-stack-lg items-center">
+<div class="w-20 h-20 bg-white border border-outline-variant flex items-center justify-center p-4 rounded-lg flex-shrink-0">
+<img class="w-full h-full object-contain" data-alt="Stanford University Crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArlKpx4_jA5z_5t8C3q6s7p9L7uN4o3z8_rW6T2_m3N5o8C3r6U7u9z8P8C3r6o7s8p9u0z1x2c3v4b5n6m7q8w9e0"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors">B.S. Computer Science</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Stanford University</p>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">2014 — 2018</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Specialization in Human-Computer Interaction. GPA: 3.9/4.0</p>
+</div>
+</div>
+</div>
+<!-- Education Card 2 -->
+<div class="glass-card rounded-xl overflow-hidden group">
+<div class="p-stack-lg flex gap-stack-lg items-center">
+<div class="w-20 h-20 bg-white border border-outline-variant flex items-center justify-center p-4 rounded-lg flex-shrink-0">
+<img class="w-full h-full object-contain" data-alt="London College of Art Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr9o7z8x6c5v4b3n2m1q0w9e8r7t6y5u4i3o2p1a0s9d8f7g6h5j4k3l2"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors">Visual Design Program</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">London College of Art</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2018 — 2019</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Intensive certification in UI design and Typography.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Certifications -->
+<div>
+<div class="flex justify-between items-baseline mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-primary">Certifications</h2>
+<a class="font-label-md text-label-md text-secondary hover:underline" href="#">View All Credentials</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-md">
+<!-- Cert 1 -->
+<div class="glass-card p-stack-md rounded-xl flex items-center gap-stack-md hover:border-secondary transition-colors">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary font-bold">AWS Solutions Architect</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Amazon Web Services</p>
+</div>
+</div>
+<!-- Cert 2 -->
+<div class="glass-card p-stack-md rounded-xl flex items-center gap-stack-md hover:border-secondary transition-colors">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined">design_services</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary font-bold">Google UX Professional</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Google</p>
+</div>
+</div>
+<!-- Cert 3 -->
+<div class="glass-card p-stack-md rounded-xl flex items-center gap-stack-md hover:border-secondary transition-colors">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined">code</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary font-bold">Full Stack Expert</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Meta</p>
+</div>
+</div>
+<!-- Cert 4 -->
+<div class="glass-card p-stack-md rounded-xl flex items-center gap-stack-md hover:border-secondary transition-colors">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary font-bold">System Design Pro</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Educative</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer with CTA -->
+<footer class="bg-on-surface text-on-primary">
+<!-- CTA Banner Section -->
+<div class="relative overflow-hidden bg-primary px-margin-x py-section-gap-mobile md:py-24 border-b border-white/10">
+<div class="absolute inset-0 dot-pattern text-white/5 opacity-50 pointer-events-none"></div>
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-secondary/20 to-transparent pointer-events-none"></div>
+<div class="max-w-container-max mx-auto text-center relative z-10">
+<h2 class="font-display-lg-mobile md:font-headline-lg text-display-lg-mobile md:text-headline-lg text-white mb-stack-md">Let's build something exceptional.</h2>
+<p class="font-body-lg text-body-lg text-white/70 mb-stack-lg max-w-2xl mx-auto">Whether you're starting a new project or looking to scale your engineering team, I'm here to help.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-stack-md">
+<a class="bg-secondary text-on-secondary px-10 py-5 rounded-full font-label-md text-label-md hover:bg-secondary-fixed-dim transition-all scale-100 active:scale-95" href="mailto:contact@rivers.dev">
+                            Start a Project
+</a>
+<a class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-10 py-5 rounded-full font-label-md text-label-md hover:bg-white/20 transition-all" href="#">
+                            Schedule a Call
+</a>
+</div>
+</div>
+</div>
+<!-- Main Footer Content -->
+<div class="px-margin-x py-stack-lg max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-section-gap-mobile lg:gap-stack-lg mb-stack-lg">
+<!-- Brand Col -->
+<div class="space-y-stack-md">
+<div class="font-headline-md text-headline-md font-bold text-white">Portfolio</div>
+<p class="font-body-md text-body-md text-white/60">Crafting digital excellence through architectural design and technical innovation. Available for select freelance projects and full-time roles.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded bg-white/5 hover:bg-secondary transition-colors flex items-center justify-center group" href="#">
+<span class="material-symbols-outlined text-white/60 group-hover:text-white">language</span>
+</a>
+<a class="w-10 h-10 rounded bg-white/5 hover:bg-secondary transition-colors flex items-center justify-center group" href="#">
+<span class="material-symbols-outlined text-white/60 group-hover:text-white">terminal</span>
+</a>
+<a class="w-10 h-10 rounded bg-white/5 hover:bg-secondary transition-colors flex items-center justify-center group" href="#">
+<span class="material-symbols-outlined text-white/60 group-hover:text-white">share</span>
+</a>
+</div>
+</div>
+<!-- Quick Links -->
+<div>
+<h4 class="font-label-md text-label-md text-white font-bold uppercase tracking-widest mb-stack-md">Quick Links</h4>
+<ul class="space-y-3">
+<li><a class="font-body-md text-body-md text-white/60 hover:text-secondary transition-colors" href="#">Home</a></li>
+<li><a class="font-body-md text-body-md text-white/60 hover:text-secondary transition-colors" href="#about">About Me</a></li>
+<li><a class="font-body-md text-body-md text-white/60 hover:text-secondary transition-colors" href="#projects">Work Samples</a></li>
+<li><a class="font-body-md text-body-md text-white/60 hover:text-secondary transition-colors" href="#experience">Career History</a></li>
+</ul>
+</div>
+<!-- Resources -->
+<div>
+<h4 class="font-label-md text-label-md text-white font-bold uppercase tracking-widest mb-stack-md">Resources</h4>
+<ul class="space-y-3">
+<li><a class="font-body-md text-body-md text-white/60 hover:text-secondary transition-colors" href="#">Design Assets</a></li>
+<li><a class="font-body-md text-body-md text-white/60 hover:text-secondary transition-colors" href="#">Blog Posts</a></li>
+<li><a class="font-body-md text-body-md text-white/60 hover:text-secondary transition-colors" href="#">Style Guide</a></li>
+<li><a class="font-body-md text-body-md text-white/60 hover:text-secondary transition-colors" href="#">GitHub Repos</a></li>
+</ul>
+</div>
+<!-- Contact -->
+<div>
+<h4 class="font-label-md text-label-md text-white font-bold uppercase tracking-widest mb-stack-md">Get in Touch</h4>
+<p class="font-body-md text-body-md text-white/60 mb-stack-sm">Interested in working together? Drop me a line anytime.</p>
+<a class="font-headline-md text-headline-md text-white hover:text-secondary transition-colors block mb-2" href="mailto:alex@rivers.dev">alex@rivers.dev</a>
+<p class="font-label-sm text-label-sm text-white/40">Current Location: San Francisco, CA (PST)</p>
+</div>
+</div>
+<!-- Copyright -->
+<div class="pt-stack-lg border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-stack-md text-white/40">
+<p class="font-label-sm text-label-sm">© 2024 Alex Rivers Portfolio. Built with React &amp; Tailwind CSS.</p>
+<div class="flex gap-stack-lg">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+</main>
+<script>
+        // Simple scroll behavior for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Header transparency on scroll
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm');
+                header.classList.add('bg-surface/95');
+            } else {
+                header.classList.remove('shadow-sm');
+                header.classList.remove('bg-surface/95');
+            }
+        });
+    </script>
+</body></html>
