@@ -18,6 +18,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
   const { dark, toggle } = useTheme()
+  const logoSrc = dark ? '/favicon-dark-Photoroom.png' : '/favicon-light-Photoroom.png'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -41,8 +42,13 @@ export default function Navbar() {
       } border-b border-gray-100 dark:border-gray-800`}
     >
       <nav className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <Link to="/" className="text-xl font-bold text-gray-900 dark:text-white tracking-tight flex-shrink-0">
-          Portfolio
+        <Link to="/" className="flex items-center flex-shrink-0" aria-label="Home">
+          <img
+            src={logoSrc}
+            alt="Yusuf Adnan logo"
+            className="h-11 w-11 object-contain"
+            draggable="false"
+          />
         </Link>
 
         {/* Desktop nav */}

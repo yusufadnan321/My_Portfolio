@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 
 const ThemeContext = createContext(null)
+const lightLogo = '/favicon-light-Photoroom.png'
+const darkLogo = '/favicon-dark-Photoroom.png'
 
 export function ThemeProvider({ children }) {
   const [dark, setDark] = useState(() => {
@@ -18,6 +20,20 @@ export function ThemeProvider({ children }) {
       root.classList.remove('dark')
       localStorage.setItem('theme', 'light')
     }
+  }, [dark])
+
+  useEffect(() => {
+    const faviconHref = dark ? darkLogo : lightLogo
+    let favicon = document.querySelector("link[rel~='icon']")
+
+    if (!favicon) {
+      favicon = document.createElement('link')
+      favicon.rel = 'icon'
+      favicon.type = 'image/png'
+      document.head.appendChild(favicon)
+    }
+
+    favicon.href = faviconHref
   }, [dark])
 
   return (
