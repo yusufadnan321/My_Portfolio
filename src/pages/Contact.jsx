@@ -3,6 +3,27 @@ import { Mail, ExternalLink, MapPin } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import LoadingSpinner from '../components/LoadingSpinner'
 
+function getSocialLinks(contact) {
+  const dynamicLinks = Array.isArray(contact?.social_links)
+    ? contact.social_links
+        .map((social) => ({
+          label: social?.label || '',
+          url: social?.url || '',
+        }))
+        .filter((social) => social.label && social.url)
+    : []
+
+  if (dynamicLinks.length > 0) {
+    return dynamicLinks
+  }
+
+  return [
+    contact?.linkedin_url ? { label: 'LinkedIn', url: contact.linkedin_url } : null,
+    contact?.github_url ? { label: 'GitHub', url: contact.github_url } : null,
+    contact?.twitter_url ? { label: 'Twitter', url: contact.twitter_url } : null,
+  ].filter(Boolean)
+}
+
 export default function Contact() {
   const [contact, setContact] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -41,6 +62,7 @@ export default function Contact() {
   }
 
   const inputClass = "w-full px-3 py-2.5 text-sm border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors"
+  const socialLinks = getSocialLinks(contact)
 
   return (
     <div className="bg-gray-50 dark:bg-gray-950 min-h-screen transition-colors">
@@ -90,24 +112,16 @@ export default function Contact() {
             <div>
               <h3 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4">Social Links</h3>
               <div className="flex flex-wrap gap-3">
-                {contact?.linkedin_url && (
-                  <a href={contact.linkedin_url} target="_blank" rel="noopener noreferrer"
+                {socialLinks.map((social) => (
+                  <a
+                    key={`${social.label}-${social.url}`}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:text-emerald-700 dark:hover:text-emerald-400 hover:border-emerald-300 dark:hover:border-emerald-700 transition-colors text-sm font-medium">
-                    <ExternalLink size={15} /> LinkedIn
+                    <ExternalLink size={15} /> {social.label}
                   </a>
-                )}
-                {contact?.github_url && (
-                  <a href={contact.github_url} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:text-emerald-700 dark:hover:text-emerald-400 hover:border-emerald-300 dark:hover:border-emerald-700 transition-colors text-sm font-medium">
-                    <ExternalLink size={15} /> GitHub
-                  </a>
-                )}
-                {contact?.twitter_url && (
-                  <a href={contact.twitter_url} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:text-emerald-700 dark:hover:text-emerald-400 hover:border-emerald-300 dark:hover:border-emerald-700 transition-colors text-sm font-medium">
-                    <ExternalLink size={15} /> Twitter
-                  </a>
-                )}
+                ))}
               </div>
             </div>
           </div>

@@ -95,7 +95,7 @@ export default function AboutAdmin() {
             />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1.5">Design Philosophy Quote</label>
+            <label className="block text-sm font-semibold text-gray-700 mb-1.5">Philosophy Quote</label>
             <input
               type="text"
               name="philosophy_quote"

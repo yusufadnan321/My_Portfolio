@@ -13,9 +13,9 @@ function HeroSection({ hero, contact }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Text */}
           <div className="order-2 lg:order-1 text-center lg:text-left">
-            <span className="inline-block text-xs font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-widest mb-4 bg-emerald-50 dark:bg-emerald-900/30 px-3 py-1 rounded-full">
+          { /* <span className="inline-block text-xs font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-widest mb-4 bg-emerald-50 dark:bg-emerald-900/30 px-3 py-1 rounded-full">
               Available for opportunities
-            </span>
+            </span> */ }
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 dark:text-white leading-tight mb-4 tracking-tight">
               Hi, I'm{' '}
               <span className="text-emerald-700 dark:text-emerald-400">
@@ -23,7 +23,7 @@ function HeroSection({ hero, contact }) {
               </span>
             </h1>
             <p className="text-base sm:text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-3 font-medium">
-              {hero?.title || 'Developer & Designer'}
+              {hero?.title }
             </p>
             <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0">
               {hero?.bio || ''}

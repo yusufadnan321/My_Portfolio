@@ -6,6 +6,7 @@ export default function About() {
   const [about, setAbout] = useState(null)
   const [hero, setHero] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [showFullBio, setShowFullBio] = useState(false)
 
   useEffect(() => {
     async function fetchData() {
@@ -29,6 +30,9 @@ export default function About() {
   }
 
   const journey = Array.isArray(about?.journey) ? about.journey : []
+  const bio = about?.bio?.trim() || ''
+  const bioPreview = getBioPreview(bio)
+  const canToggleBio = bio.length > bioPreview.length
 
   return (
     <div className="bg-white dark:bg-gray-900 transition-colors">
@@ -54,12 +58,25 @@ export default function About() {
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight mb-4 tracking-tight">
               {about?.headline || 'Building Digital Experiences.'}
             </h1>
-            <p className="text-gray-500 dark:text-gray-400 leading-relaxed text-sm sm:text-base whitespace-pre-line">
-              {about?.bio || ''}
-            </p>
+            {bio && (
+              <>
+                <p className="text-gray-500 dark:text-gray-400 leading-relaxed text-sm sm:text-base whitespace-pre-line">
+                  {showFullBio || !canToggleBio ? bio : `${bioPreview}...`}
+                </p>
+                {canToggleBio && (
+                  <button
+                    type="button"
+                    onClick={() => setShowFullBio((current) => !current)}
+                    className="mt-4 inline-flex items-center text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
+                  >
+                    {showFullBio ? 'Show less' : 'See more'}
+                  </button>
+                )}
+              </>
+            )}
 
             {/* Stats */}
-            <div className="grid grid-cols-4 gap-3 sm:gap-4 mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-gray-100 dark:border-gray-800">
+          {/*  <div className="grid grid-cols-4 gap-3 sm:gap-4 mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-gray-100 dark:border-gray-800">
               {[
                 { value: `${about?.years_exp || 0}+`, label: 'Years Exp.' },
                 { value: about?.projects_count || 0, label: 'Projects' },
@@ -71,7 +88,7 @@ export default function About() {
                   <div className="text-xs text-gray-400 dark:text-gray-500 uppercase tracking-wider mt-1 font-medium">{stat.label}</div>
                 </div>
               ))}
-            </div>
+            </div> */}
           </div>
         </div>
       </section>
@@ -123,4 +140,18 @@ export default function About() {
       )}
     </div>
   )
+}
+
+function getBioPreview(text) {
+  if (!text) return ''
+
+  const midpoint = Math.floor(text.length / 2)
+  const preview = text.slice(0, midpoint)
+  const lastSpaceIndex = preview.lastIndexOf(' ')
+
+  if (lastSpaceIndex > 40) {
+    return preview.slice(0, lastSpaceIndex).trim()
+  }
+
+  return preview.trim()
 }

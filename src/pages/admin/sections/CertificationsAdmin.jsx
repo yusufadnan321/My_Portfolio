@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Plus, Trash2, Edit2, X, Star, StarOff } from 'lucide-react'
+import { Plus, Trash2, Edit2, X, Star, StarOff, ChevronUp, ChevronDown } from 'lucide-react'
 import { supabase } from '../../../lib/supabase'
 
 const emptyForm = {
@@ -101,7 +101,7 @@ export default function CertificationsAdmin() {
     if (editItem?.id) {
       await supabase.from('certifications').update(payload).eq('id', editItem.id)
     } else {
-      await supabase.from('certifications').insert({ ...payload, sort_order: certifications.length })
+      await supabase.from('certifications').insert({ ...payload, sort_order: getNextSortOrder() })
     }
     setShowForm(false)
     setEditItem(null)
@@ -109,15 +109,38 @@ export default function CertificationsAdmin() {
     setSaving(false)
   }
 
+  const getNextSortOrder = () => {
+    if (certifications.length === 0) return 0
+    return Math.max(...certifications.map((cert) => cert.sort_order ?? 0)) + 1
+  }
+
   const handleDelete = async (id) => {
     if (!confirm('Delete this certification?')) return
     await supabase.from('certifications').delete().eq('id', id)
-    setCertifications((c) => c.filter((cert) => cert.id !== id))
+    await fetchData()
   }
 
   const toggleFeatured = async (cert) => {
     await supabase.from('certifications').update({ is_featured: !cert.is_featured }).eq('id', cert.id)
     setCertifications((c) => c.map((cc) => cc.id === cert.id ? { ...cc, is_featured: !cc.is_featured } : cc))
+  }
+
+  const moveCertification = async (cert, direction) => {
+    const currentIndex = certifications.findIndex((item) => item.id === cert.id)
+    const targetIndex = direction === 'up' ? currentIndex - 1 : currentIndex + 1
+
+    if (currentIndex < 0 || targetIndex < 0 || targetIndex >= certifications.length) return
+
+    const target = certifications[targetIndex]
+    const currentSortOrder = cert.sort_order ?? currentIndex
+    const targetSortOrder = target.sort_order ?? targetIndex
+
+    await Promise.all([
+      supabase.from('certifications').update({ sort_order: targetSortOrder }).eq('id', cert.id),
+      supabase.from('certifications').update({ sort_order: currentSortOrder }).eq('id', target.id),
+    ])
+
+    await fetchData()
   }
 
   if (loading) return <div className="text-gray-500 text-sm">Loading...</div>
@@ -154,6 +177,24 @@ export default function CertificationsAdmin() {
               )}
             </div>
             <div className="flex items-center gap-1.5 flex-shrink-0">
+              <div className="flex flex-col gap-1">
+                <button
+                  onClick={() => moveCertification(cert, 'up')}
+                  disabled={certifications[0]?.id === cert.id}
+                  className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-50 rounded-md transition-colors disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-gray-400"
+                  title="Move up"
+                >
+                  <ChevronUp size={15} />
+                </button>
+                <button
+                  onClick={() => moveCertification(cert, 'down')}
+                  disabled={certifications[certifications.length - 1]?.id === cert.id}
+                  className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-50 rounded-md transition-colors disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-gray-400"
+                  title="Move down"
+                >
+                  <ChevronDown size={15} />
+                </button>
+              </div>
               {cert.is_featured && (
                 <span className="text-xs bg-amber-50 text-amber-600 border border-amber-200 px-2 py-0.5 rounded font-medium">Featured</span>
               )}
