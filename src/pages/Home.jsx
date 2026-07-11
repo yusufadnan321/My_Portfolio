@@ -160,7 +160,7 @@ function SkillsSection({ skills }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <SectionHeader label="Expertise" title="Skills & Technologies" description="The tools and technologies I work with." linkTo="/skills" linkLabel="See all skills" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {Object.entries(grouped).map(([category, items]) => (
+          {Object.entries(grouped).slice(0, 3).map(([category, items]) => (
             <div key={category} className="bg-gray-50 dark:bg-gray-800 rounded-xl p-5 sm:p-6 border border-gray-100 dark:border-gray-700">
               <div className="flex items-center gap-2 mb-4">
                 <Code2 size={18} className="text-emerald-600 dark:text-emerald-400" />
@@ -320,10 +320,10 @@ export default function Home() {
   return (
     <>
       <HeroSection hero={hero} contact={contact} />
-      {projects.length > 0 && <ProjectsSection projects={projects} />}
+      {projects.length > 0 && <ProjectsSection projects={projects.slice(0, 3)} />}
       {skills.length > 0 && <SkillsSection skills={skills} />}
-      {education.length > 0 && <EducationSection education={education} />}
-      {certifications.length > 0 && <CertificationsSection certifications={certifications} />}
+      {education.length > 0 && <EducationSection education={education.slice(0, 1)} />}
+      {certifications.length > 0 && <CertificationsSection certifications={certifications.slice(0, 3)} />}
       <ContactCTA contact={contact} />
     </>
   )
